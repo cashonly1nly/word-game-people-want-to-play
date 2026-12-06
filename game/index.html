@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letterloom — weave words on a loom of letters</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div>
+      <h1>Letterloom</h1>
+      <p class="tagline">Weave words on a loom of letters — and watch the threads pay you back.</p>
+    </div>
+    <div class="top-buttons">
+      <button id="help-button" type="button" class="small-button">How to play</button>
+      <button id="mute-button" type="button" class="small-button" data-muted="false">🔊 Sound on</button>
+    </div>
+  </header>
+
+  <main id="play-area" class="play-area dimmed">
+    <section class="board-column" aria-label="The loom">
+      <div id="board" class="board" role="grid" aria-label="Letter board"></div>
+      <div class="word-bar">
+        <div class="current-word-box">
+          <span class="label">Your weave</span>
+          <span id="current-word" class="current-word">—</span>
+        </div>
+        <button id="weave-button" type="button" class="primary-button">Weave it! ⏎</button>
+        <button id="clear-button" type="button" class="small-button">Clear ⎋</button>
+      </div>
+      <p id="message" class="message info">Click neighbouring tiles to spell a word.</p>
+    </section>
+
+    <aside class="side-column" aria-label="Score and woven words">
+      <div class="score-card">
+        <div class="score-row">
+          <span class="label">Score</span>
+          <span class="score"><span id="score-value">0</span> / <span id="target-value">300</span></span>
+        </div>
+        <div class="progress" aria-label="Progress to target"><div id="progress-fill" class="progress-fill"></div></div>
+        <div class="words-row">
+          <span id="words-left">12 words left</span>
+          <span id="words-dots" class="dots" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="twist-card">
+        <h2>The twist: threads pay</h2>
+        <ul>
+          <li><span class="swatch thread-crimson"></span><span class="swatch thread-gold"></span><span class="swatch thread-azure"></span> Every tile is woven from one of three threads.</li>
+          <li><strong>One thread only → ×2.</strong> All three threads in one word → <strong>×3</strong>.</li>
+          <li>Weave in the <strong>Golden Shuttle ★</strong> and the word doubles again — and the whole loom is re-threaded.</li>
+        </ul>
+      </div>
+
+      <div class="history-card">
+        <h2>Woven words</h2>
+        <ul id="history-list" class="history-list">
+          <li class="history-empty">No words woven yet — your words will appear here.</li>
+        </ul>
+      </div>
+
+      <p class="controls-note">Mouse: click tiles to weave. Keyboard: arrows move, Space picks a tile, Enter weaves, Backspace undoes, Esc clears, type a letter to reach for it.</p>
+    </aside>
+  </main>
+
+  <section id="title-screen" class="overlay">
+    <div class="panel">
+      <h2>Letterloom</h2>
+      <p class="panel-sub">A word game with a loom that pays you back for weaving well.</p>
+      <ol class="rules-list">
+        <li><strong>Weave a word.</strong> Click tiles that touch each other to spell a word of 3–8 letters, then press <strong>Weave it!</strong> You have 12 words to reach 300 points.</li>
+        <li><strong>Threads pay.</strong> Every tile is Crimson, Gold or Azure. A word in a single thread scores ×2; a word using all three threads scores ×3.</li>
+        <li><strong>Chase the Golden Shuttle ★.</strong> Weave it into a word to double that word again — and the whole loom is re-threaded with fresh letters.</li>
+        <li><strong>Used tiles fall away.</strong> Woven letters leave the loom and new ones drop in from above, so the board is never the same twice.</li>
+      </ol>
+      <button id="start-button" type="button" class="primary-button big">Start weaving</button>
+      <p class="panel-note">No install, no network — the whole game lives in this page.</p>
+    </div>
+  </section>
+
+  <section id="help-screen" class="overlay hidden">
+    <div class="panel">
+      <h2>How to play</h2>
+      <ol class="rules-list">
+        <li><strong>Weave a word.</strong> Click tiles that touch each other (including diagonally) to spell a word of 3–8 letters. Click a selected tile to take it back off.</li>
+        <li><strong>Weave it.</strong> Press <strong>Weave it!</strong> or Enter. A real word scores its letters' points; anything else is refused with a reason.</li>
+        <li><strong>Threads pay.</strong> A word in one thread only scores ×2. A word using all three threads scores ×3. The Golden Shuttle ★ doubles the word again and re-threads the whole loom.</li>
+        <li><strong>Finish the cloth.</strong> Reach 300 points within 12 words to win, and earn a weaver's rank. Fall short and the loom unravels — weave again.</li>
+      </ol>
+      <p><strong>Controls.</strong> Mouse: click tiles. Keyboard: arrow keys move the cursor, Space picks a tile, Enter weaves, Backspace undoes, Esc clears, H opens this panel, typing a letter reaches for a neighbouring tile with it.</p>
+      <button id="close-help-button" type="button" class="primary-button">Back to the loom</button>
+    </div>
+  </section>
+
+  <section id="over-screen" class="overlay hidden">
+    <div class="panel">
+      <h2 id="over-title">The loom is complete!</h2>
+      <p id="over-score" class="over-score">0 points — target 300</p>
+      <p id="over-rank" class="over-rank"></p>
+      <p id="over-detail" class="panel-note"></p>
+      <button id="again-button" type="button" class="primary-button big">Weave again</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
